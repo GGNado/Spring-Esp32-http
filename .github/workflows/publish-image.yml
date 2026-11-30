@@ -1,4 +1,4 @@
-name: Publish esp32-test image
+name: Build and deploy ESP32 test
 
 on:
   push:
@@ -50,9 +50,10 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: GGNado/homelab-workflows/.github/workflows/docker-ci-cd.yml@dcf410c63fe86f3793f0ed5117ea796ee30f91d9
+    uses: GGNado/homelab-workflows/.github/workflows/docker-ci-cd.yml@dc6c681110a8e84dbcdcc67c1560f319638761d0
     with:
       app: esp32-test
+      record-test-deployment: true
     secrets:
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
       TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
